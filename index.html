@@ -45,8 +45,7 @@ h1, h2, p, figure { margin: 0; }
 }
 /* An exact two-row masthead reappears after the printed entrance. */
 .masthead {
-  --masthead-top: clamp(15px, 3.2vh, 28px);
-  margin: var(--masthead-top) auto 0;
+  margin: clamp(15px, 3.2vh, 28px) auto 0;
   width: min(calc(100% - 36px), 524px);
   border: 1px solid #70655b;
   font: 14px/1.15 var(--type);
@@ -904,12 +903,19 @@ body[data-route=works] {display:flow-root}
  .sector-heading {gap:10px}
 }
 
-body[data-route="case"] .masthead {
-  position: sticky;
-  top: var(--masthead-top);
-  background: var(--page-paper);
+body[data-route="case"] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
 }
-.case-gallery section {display:grid;gap:12px;scroll-margin-top:calc(var(--case-nav-bottom, 0px) + 12px)}
+body[data-route="case"] #app {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.case-gallery section {display:grid;gap:12px;scroll-margin-top:12px}
 .case-gallery section:focus:not(:focus-visible) {outline:none}
 .case-gallery section button {display:block}
 .case-gallery section figure img {width:100%;height:auto}
@@ -1970,10 +1976,9 @@ let caseRailObserver;
 function alignCaseRail(layout) {
   const masthead = document.querySelector('.masthead');
   const align = () => {
-    const top = layout.getBoundingClientRect().top + window.scrollY;
+    const top = layout.getBoundingClientRect().top + app.scrollTop;
     layout.style.setProperty('--ticket-top', `${top}px`);
     layout.style.setProperty('--ticket-left', `${layout.getBoundingClientRect().left}px`);
-    layout.style.setProperty('--case-nav-bottom', `${masthead.getBoundingClientRect().bottom}px`);
   };
   align();
   caseRailObserver = new ResizeObserver(align);
@@ -2048,6 +2053,7 @@ function render() {
     app.prepend(back);
   }
   scrollTo(0, 0);
+  app.scrollTop = 0;
   const caseLayout = app.querySelector('.fixed-case-layout');
   if (caseLayout) alignCaseRail(caseLayout);
 }
