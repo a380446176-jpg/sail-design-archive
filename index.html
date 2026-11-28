@@ -1043,13 +1043,17 @@ body[data-route="case"] .approved-ticket::after {
   .approved-ticket nav {z-index:1}
 }
 #zoom[data-kind="receipt"] {
-  width:min(570px, calc(100vw - 64px));
+  width:min(480px, calc(100vw - 64px));
   max-height:90svh;
-  background:var(--page-paper);
-  scrollbar-gutter:stable both-edges;
+  background:transparent;
+  box-shadow:none;
+  scrollbar-width:none;
 }
-#zoom[data-kind="receipt"] .zoom-content {padding:8px clamp(14px,3vw,36px) 26px}
-#zoom[data-kind="receipt"] #close-zoom {float:none;display:block;margin:0 -14px 8px auto}
+#zoom[data-kind="receipt"] .zoom-content {padding:0}
+#zoom[data-kind="receipt"] #close-zoom {
+  top:8px;float:none;display:block;margin:0 8px -38px auto;
+  border:0;background:#ebe7de;color:#52483c;
+}
 #zoom[data-kind="receipt"] #zoom-image {
   width:100%;max-width:none;max-height:none;height:auto;
   background:#ebe7de;mask:var(--paper-outline);
